@@ -16,7 +16,6 @@ public class ActionWindow : MonoBehaviour
         {
             Buttons[1].ToggleInteractable(false);
         }
-        Buttons[4].ToggleInteractable(false);
     }
 
     void OnDisable()

@@ -32,6 +32,7 @@ public class GameManager : MonoBehaviour
     [field: Header("Debug Settings")]
     [field: SerializeField] public Skill DebugSkill {get; private set;}
     [field: SerializeField] public List<Upgrade> DebugUpgrades {get; private set;} = new List<Upgrade>();
+    [field: SerializeField] public bool GameActive {get; private set;}
 
     /***************************************
     * Class functions *
@@ -39,7 +40,8 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
-        SFXManager.Instance.PlaySFX(13, Vector3.zero, 1);
+        GameActive = true;
+        SFXManager.Instance.PlaySFX(13, Vector3.zero, 1f);
         UIManager.Instance.StartScreen(false);
         UIManager.Instance.HUDWindows(true);
         // Instantiate ally prefabs
@@ -162,6 +164,7 @@ public class GameManager : MonoBehaviour
         }
         BattleManager.Instance.CleanUpField();
         BattleNumber = 0;
+        GameActive = false;
     }
 
     /***************************************
