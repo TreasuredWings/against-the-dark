@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using TMPro;
@@ -35,6 +36,10 @@ public class UIManager : MonoBehaviour
     [field: Header("Effect Text References")]
     [field: SerializeField] public GameObject EffectTextPrefab { get; private set; }
     [field: SerializeField] public GameObject EffectTextContainer {get; private set;}
+    [field: Header("Flyby Text References")]
+    [field: SerializeField] public GameObject FlyTextPrefab {get; private set;}
+    [field: SerializeField] public GameObject FlyTextContainer {get; private set;}
+    [field: SerializeField] public Vector3 FlyTextStartPos {get; private set;}
     [field: Header("Description Bar Reference")]
     [field: SerializeField] public GameObject DescriptionWindow {get; private set;}
     [field: SerializeField] public GameObject DescriptionText {get; private set;}
@@ -138,6 +143,29 @@ public class UIManager : MonoBehaviour
     public void UpgradeScreen(bool activeState)
     {
         UpgradeScreenRef.SetActive(activeState);
+    }
+
+    public void DisplayNewRoundText(int round)
+    {
+        // Instantiate a new round text item off screen
+        Vector3 pos = new Vector3(-500, Screen.height - (Screen.height / 8), 0);
+        GameObject newText = Instantiate(FlyTextPrefab, pos, Quaternion.identity, FlyTextContainer.transform);
+        // Give it the correct round number and text
+        newText.GetComponent<NewRoundText>().SetText("Round", round);
+        // Let it go
+    }
+
+    public IEnumerator DisplayNewBattleText(int battle)
+    {
+        // Instantiate a new round text item off screen
+        Vector3 pos = new Vector3(-500, Screen.height - (Screen.height / 8), 0);
+        GameObject newText = Instantiate(FlyTextPrefab, pos, Quaternion.identity, FlyTextContainer.transform);
+        // Give it the correct round number and text
+        newText.GetComponent<NewRoundText>().SetText("Battle", battle);
+        // Let it go
+
+        yield return new WaitForSeconds(2f);
+        DisplayNewRoundText(1);
     }
 
     // *** Unity Functions ***

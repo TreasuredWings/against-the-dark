@@ -503,23 +503,11 @@ MonoBehaviour:
     Then, the next round begins.
 
 
-    To win, reduce
-    each enemy''s HP to 0 (shown by the green bar).
+    The turn order
+    is shown besides each unit''s status bars.
 
-    Alongside the enemy''s HP
-    is their Stun bar (represented by the yellow bar).
-
-    When an enemy recieves
-    damage, their stun bar will fill.
-
-    Attacking with an element they''re weak
-    to will fill the stun bar faster.
-
-    When you fill the stun bar, that enemy
-    becomes Stunned.
-
-    A stunned enemy takes 1.5x damage until the round ends,
-    when they recover.'
+    Keep watch over the turn order,
+    and act accordingly.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1712,7 +1700,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Version Alpha a0.1
+  m_text: Version Alpha 0.2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4369,6 +4357,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1048885794}
     m_Modifications:
+    - target: {fileID: 2737368474510229909, guid: bef8ce4498850ff4a85593940228013c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 2793679496633957259, guid: bef8ce4498850ff4a85593940228013c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4395,7 +4387,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2793679496633957259, guid: bef8ce4498850ff4a85593940228013c, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 600
+      value: 650
       objectReference: {fileID: 0}
     - target: {fileID: 2793679496633957259, guid: bef8ce4498850ff4a85593940228013c, type: 3}
       propertyPath: m_SizeDelta.y
@@ -4588,6 +4580,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1048885794}
     m_Modifications:
+    - target: {fileID: 2737368474510229909, guid: bef8ce4498850ff4a85593940228013c, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 2793679496633957259, guid: bef8ce4498850ff4a85593940228013c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4614,7 +4610,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2793679496633957259, guid: bef8ce4498850ff4a85593940228013c, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 600
+      value: 650
       objectReference: {fileID: 0}
     - target: {fileID: 2793679496633957259, guid: bef8ce4498850ff4a85593940228013c, type: 3}
       propertyPath: m_SizeDelta.y
@@ -5742,8 +5738,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -600, y: 150}
-  m_SizeDelta: {x: 600, y: 150}
+  m_AnchoredPosition: {x: -650, y: 150}
+  m_SizeDelta: {x: 650, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1048885795
 MonoBehaviour:
@@ -6234,20 +6230,38 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'You win if you reach the boss and defeat it.
+  m_text: 'To win, reduce each enemy''s HP to 0 (shown by the green bar).
 
-    You lose if all your
-    party members have been reduced to 0 HP.
+    Alongside
+    the enemy''s HP is their Stun bar (represented by the yellow bar).
 
-    If you win a battle, your team
-    will recieve a free heal and any knocked-out party members will be revived.
+    When
+    an enemy recieves damage, their stun bar will fill.
 
-    You
-    will also recieve an Upgrade, which may boost your stats or learn new skills
-    for one party member.
+    Attacking with an element
+    they''re weak to will fill the stun bar faster.
 
-    Power yourself up as best as you can before reaching
-    the boss.'
+    When you fill the stun bar,
+    that enemy becomes Stunned.
+
+    A stunned enemy takes 1.5x damage until the
+    round ends, when they recover.
+
+
+    You win if you reach the boss and defeat
+    it.
+
+    You lose if all your party members have been reduced to 0 HP.
+
+    If
+    you win a battle, your team will recieve a free heal and any knocked-out party
+    members will be revived.
+
+    You will also recieve an Upgrade, which may boost
+    your stats or learn new skills for one party member.
+
+    Power yourself up as
+    best as you can before reaching the boss.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8468,6 +8482,9 @@ MonoBehaviour:
   <UpgradeScreenRef>k__BackingField: {fileID: 1594067245}
   <EffectTextPrefab>k__BackingField: {fileID: 3707338990672839064, guid: 305f8510e4f54b0af92a4af51bc16892, type: 3}
   <EffectTextContainer>k__BackingField: {fileID: 1435836276}
+  <FlyTextPrefab>k__BackingField: {fileID: 4726106714155183035, guid: 780505db04c5d0e4cac71cfaf400cee5, type: 3}
+  <FlyTextContainer>k__BackingField: {fileID: 1435836276}
+  <FlyTextStartPos>k__BackingField: {x: -1000, y: 0, z: 0}
   <DescriptionWindow>k__BackingField: {fileID: 860663873}
   <DescriptionText>k__BackingField: {fileID: 971604089}
 --- !u!1 &1439326754
@@ -12598,7 +12615,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2793679496633957259, guid: bef8ce4498850ff4a85593940228013c, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 600
+      value: 650
       objectReference: {fileID: 0}
     - target: {fileID: 2793679496633957259, guid: bef8ce4498850ff4a85593940228013c, type: 3}
       propertyPath: m_SizeDelta.y

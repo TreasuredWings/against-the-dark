@@ -21,6 +21,7 @@ public class Unit : MonoBehaviour
     [field: SerializeField] public int Magic {get; set;} = 10;
     [field: SerializeField] public int Resist {get; set;} = 10;
     [field: SerializeField] public int Speed {get; set;} = 10;
+    [field: SerializeField] public int TurnNumber {get; set;} = -1;
 
     // Dynamic stats
     [field: SerializeField] public int HP {get; protected set;} = 100;
@@ -87,6 +88,7 @@ public class Unit : MonoBehaviour
             AppliedStatuses[i].Removal(this);
             AppliedStatuses.RemoveAt(i);
         }
+        TurnNumber = -1;
     }
 
     public virtual void Revive()
@@ -215,6 +217,11 @@ public class Unit : MonoBehaviour
     public void RollSpeed()
     {
         SpeedVariance = (float) (UnityEngine.Random.value * 0.2 + 0.9);
+    }
+
+    public virtual void UpdateTurnNumber(int i)
+    {
+        TurnNumber = i;
     }
 
     // *** Unity Functions ***

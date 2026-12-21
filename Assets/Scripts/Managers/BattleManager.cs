@@ -81,6 +81,8 @@ public class BattleManager : MonoBehaviour
         TurnOrder = new List<Unit>();
         RoundNumber = 0;
 
+        StartCoroutine(UIManager.Instance.DisplayNewBattleText(GameManager.Instance.BattleNumber));
+
         // State change
         State = BattleState.Wait;
     }
@@ -90,6 +92,7 @@ public class BattleManager : MonoBehaviour
         // Increase the round number
         RoundNumber++;
         Debug.Log("BattleManager: Beginning round " + RoundNumber);
+        if (RoundNumber != 1) UIManager.Instance.DisplayNewRoundText(RoundNumber);
 
         // Put all Units into TurnOrder
         foreach (Unit member in Allies)
@@ -114,13 +117,23 @@ public class BattleManager : MonoBehaviour
         TurnOrder = TurnOrder.OrderByDescending(unit => unit.Speed * unit.SpeedMod * unit.SpeedVariance).ToList();
 
         string logmsg = "Turn Order: ";
+        int nSkip = 0;
         for (int i = 0; i < TurnOrder.Count; i++)
         {
             Unit temp = TurnOrder[i];
             logmsg += temp.Name + " (" + temp.Speed + ") -> ";
+
+            if (temp.IsKnockedOut) nSkip++;
+            TurnOrder[i].UpdateTurnNumber(i + 1 - nSkip);
         }
         logmsg += "Round End";
         Debug.Log(logmsg);
+
+        UIManager.Instance.UpdateAllStatusWindows();
+        for (int i = 0; i < Enemies.Count; i++)
+        {
+            Enemies[i].UpdateStatus();
+        }
     }
 
     // ProcessTurns runs through turns in the turn order, restarting the round if needed

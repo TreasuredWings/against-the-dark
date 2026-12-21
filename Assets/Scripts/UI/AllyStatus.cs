@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class AllyStatus : MonoBehaviour
 {
     [field: SerializeField] public Ally AssignedAlly {get; private set;}
+    [field: SerializeField] public TextMeshProUGUI TurnOrderDisplay {get; private set;}
     [field: SerializeField] public TextMeshProUGUI NameDisplay {get; private set;}
     [field: SerializeField] public AllyValueStatus HPDisplay {get; private set;}
     [field: SerializeField] public AllyValueStatus MPDisplay {get; private set;}
@@ -22,15 +23,17 @@ public class AllyStatus : MonoBehaviour
     {
         if (AssignedAlly != null)
         {
+            TurnOrderDisplay.gameObject.SetActive(!AssignedAlly.IsKnockedOut);
+            TurnOrderDisplay.text = AssignedAlly.TurnNumber.ToString();
             HPDisplay.SetValues(AssignedAlly.HPMax, AssignedAlly.HP);
             MPDisplay.SetValues(AssignedAlly.MPMax, AssignedAlly.MP);
             if (AssignedAlly == InputManager.Instance.ActiveAlly)
             {
-                GetComponent<UnityEngine.UI.Image>().color = ActiveColor;
+                GetComponent<Image>().color = ActiveColor;
             }
             else
             {
-                GetComponent<UnityEngine.UI.Image>().color = IdleColor;
+                GetComponent<Image>().color = IdleColor;
             }
         }
     }
